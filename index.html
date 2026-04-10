@@ -1,0 +1,1930 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SBTI - 沙雕人格测试</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2d5a3d;
+            --secondary: #4a7c59;
+            --accent: #8fbc8f;
+            --bg: #f5f5f0;
+            --card-bg: #ffffff;
+            --text: #333333;
+            --text-light: #666666;
+            --border: #e0e0e0;
+            --success: #5cb85c;
+            --danger: #d9534f;
+            --warning: #f0ad4e;
+        }
+
+        body {
+            font-family: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #e8f5e9 0%, #f1f8e9 50%, #f5f5f0 100%);
+            min-height: 100vh;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* 引导页 */
+        .intro-page {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        .logo-container {
+            margin-bottom: 40px;
+        }
+
+        .logo {
+            font-size: 80px;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: -2px;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.1);
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        .subtitle {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-top: 10px;
+            font-weight: 300;
+        }
+
+        .intro-text {
+            max-width: 500px;
+            margin: 30px auto;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .intro-text h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .intro-text p {
+            color: var(--text-light);
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin: 30px 0;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--text-light);
+            margin-top: 5px;
+        }
+
+        .start-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 18px 50px;
+            font-size: 18px;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(45, 90, 61, 0.3);
+            margin-top: 20px;
+            position: relative;
+            z-index: 10;
+            min-width: 180px;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-3px) !important;
+            box-shadow: 0 12px 35px rgba(45, 90, 61, 0.4);
+        }
+
+        .start-btn:active {
+            transform: translateY(-1px) !important;
+        }
+
+        /* 测试页 */
+        .test-page {
+            display: none;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--card-bg);
+            padding: 15px 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            z-index: 100;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .progress-text {
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .progress-text strong {
+            color: var(--primary);
+        }
+
+        .back-btn {
+            padding: 8px 16px;
+            font-size: 14px;
+            color: var(--text-light);
+            background: transparent;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .back-btn:hover {
+            color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .progress-bar {
+            width: 100%;
+            max-width: 800px;
+            margin: 15px auto 0;
+            height: 6px;
+            background: var(--border);
+            border-radius: 3px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 3px;
+            transition: width 0.4s ease;
+        }
+
+        .question-container {
+            max-width: 600px;
+            margin: 100px auto 40px;
+            padding: 40px;
+            background: var(--card-bg);
+            border-radius: 24px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        .question-number {
+            display: inline-block;
+            padding: 6px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--primary);
+            background: rgba(45, 90, 61, 0.1);
+            border-radius: 20px;
+            margin-bottom: 20px;
+        }
+
+        .question-text {
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--text);
+            line-height: 1.6;
+            margin-bottom: 35px;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option {
+            padding: 18px 24px;
+            font-size: 16px;
+            text-align: left;
+            color: var(--text);
+            background: var(--bg);
+            border: 2px solid transparent;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .option:hover {
+            background: rgba(45, 90, 61, 0.08);
+            border-color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .option.selected {
+            background: rgba(45, 90, 61, 0.12);
+            border-color: var(--primary);
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .next-btn {
+            display: block;
+            width: 100%;
+            max-width: 600px;
+            margin: 30px auto;
+            padding: 18px;
+            font-size: 17px;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            opacity: 0.5;
+            pointer-events: none;
+        }
+
+        .next-btn.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .next-btn.active:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(45, 90, 61, 0.3);
+        }
+
+        /* 结果页 */
+        .result-page {
+            display: none;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .result-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .result-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+            background: rgba(45, 90, 61, 0.1);
+            border-radius: 30px;
+            margin-bottom: 20px;
+        }
+
+        .result-type {
+            font-size: 48px;
+            font-weight: 900;
+            color: var(--primary);
+            letter-spacing: -1px;
+            margin-bottom: 10px;
+        }
+
+        .result-name {
+            font-size: 28px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 15px;
+        }
+
+        .result-subtitle {
+            font-size: 16px;
+            color: var(--text-light);
+        }
+
+        .match-rate {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 24px;
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            background: linear-gradient(135deg, var(--success), #7cb342);
+            border-radius: 30px;
+            margin-top: 20px;
+        }
+
+        .result-card {
+            max-width: 600px;
+            margin: 0 auto 25px;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+        }
+
+        .result-card-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid var(--bg);
+        }
+
+        .result-card-title .icon {
+            font-size: 24px;
+        }
+
+        .dimension-list {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .dimension-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .dimension-label {
+            width: 100px;
+            font-size: 14px;
+            color: var(--text-light);
+            flex-shrink: 0;
+        }
+
+        .dimension-bar {
+            flex: 1;
+            height: 24px;
+            background: var(--bg);
+            border-radius: 12px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .dimension-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            transition: width 0.8s ease;
+        }
+
+        .dimension-value {
+            width: 50px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--primary);
+            text-align: right;
+            flex-shrink: 0;
+        }
+
+        .personality-desc {
+            font-size: 16px;
+            line-height: 1.8;
+            color: var(--text);
+        }
+
+        .personality-desc p {
+            margin-bottom: 15px;
+        }
+
+        .trait-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .trait-tag {
+            padding: 8px 16px;
+            font-size: 14px;
+            color: var(--primary);
+            background: rgba(45, 90, 61, 0.1);
+            border-radius: 20px;
+        }
+
+        .behavior-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .behavior-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 15px;
+            background: var(--bg);
+            border-radius: 12px;
+        }
+
+        .behavior-icon {
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(45, 90, 61, 0.1);
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .behavior-text {
+            font-size: 15px;
+            color: var(--text);
+            line-height: 1.5;
+        }
+
+        .compatibility-section {
+            margin-top: 25px;
+            padding-top: 25px;
+            border-top: 2px solid var(--bg);
+        }
+
+        .compat-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--text);
+            margin-bottom: 15px;
+        }
+
+        .compat-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .compat-item {
+            padding: 8px 14px;
+            font-size: 13px;
+            background: var(--bg);
+            border-radius: 8px;
+            color: var(--text-light);
+        }
+
+        .compat-item.best {
+            background: rgba(92, 184, 92, 0.15);
+            color: var(--success);
+        }
+
+        .compat-item.worst {
+            background: rgba(217, 83, 79, 0.1);
+            color: var(--danger);
+        }
+
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-width: 600px;
+            margin: 30px auto;
+        }
+
+        .retest-btn {
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--primary);
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .retest-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .share-btn {
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 600;
+            color: white;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .share-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(45, 90, 61, 0.3);
+        }
+
+        /* 底部 */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        /* 动画 */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+            animation-timing-function: ease-in-out;
+        }
+
+        .pulse:hover {
+            animation: none;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(45, 90, 61, 0.4);
+        }
+
+        .pulse:active {
+            animation: none;
+            transform: translateY(-1px);
+        }
+
+        /* 响应式 */
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 60px;
+            }
+
+            .stats {
+                gap: 25px;
+            }
+
+            .stat-number {
+                font-size: 28px;
+            }
+
+            .question-container {
+                padding: 25px;
+                margin-top: 90px;
+            }
+
+            .question-text {
+                font-size: 19px;
+            }
+
+            .result-type {
+                font-size: 36px;
+            }
+
+            .result-name {
+                font-size: 22px;
+            }
+
+            .dimension-label {
+                width: 70px;
+                font-size: 12px;
+            }
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            padding: 14px 28px;
+            background: var(--text);
+            color: white;
+            border-radius: 30px;
+            font-size: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+            z-index: 5;
+            opacity: 0;
+            transition: all 0.4s ease;
+            pointer-events: none;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+    <!-- 引导页 -->
+    <div class="intro-page" id="introPage">
+        <div class="logo-container">
+            <h1 class="logo">SBTI<span>.</span></h1>
+            <p class="subtitle">Silly Behavioral Type Indicator</p>
+        </div>
+
+        <div class="intro-text">
+            <h3>🧪 关于这个测试</h3>
+            <p>这是一个认真（并不）的沙雕人格测试，通过35道让人匪夷所思的问题，帮你发现自己的隐藏人格。准备好接受灵魂拷问了吗？</p>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number">36</div>
+                <div class="stat-label">种人格类型</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">35</div>
+                <div class="stat-label">道灵魂拷问</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">3</div>
+                <div class="stat-label">分钟测完</div>
+            </div>
+        </div>
+
+        <button class="start-btn pulse" id="startBtn">
+            🚀 开始测试
+        </button>
+
+        <div class="footer">
+            <p>© 2024 SBTI 沙雕人格测试</p>
+        </div>
+    </div>
+
+    <!-- 测试页 -->
+    <div class="test-page" id="testPage">
+        <div class="progress-container">
+            <div class="progress-info">
+                <span class="progress-text">题目 <strong id="currentQ">1</strong> / <strong>35</strong></span>
+                <button class="back-btn" onclick="goBack()">← 上一题</button>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 2.86%"></div>
+            </div>
+        </div>
+
+        <div class="question-container" id="questionContainer">
+            <span class="question-number" id="questionNumber">第 1 题</span>
+            <p class="question-text" id="questionText"></p>
+            <div class="options" id="optionsContainer"></div>
+        </div>
+
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">
+            下一题 →
+        </button>
+    </div>
+
+    <!-- 结果页 -->
+    <div class="result-page" id="resultPage"></div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script>
+        // 36种人格类型数据
+        const personalityTypes = [
+            {
+                code: "IMSB",
+                name: "自我攻击者",
+                emoji: "💀",
+                subtitle: "灵魂深处住着一个差评师",
+                match: 95,
+                dimensions: { selfHate: 95, selfAware: 90, selfPity: 85, selfMock: 88 },
+                desc: "你是一个典型的自我攻击者。你的内心戏比甄嬛传还精彩，每天都在上演\"我是不是又做错了什么\"的内心独白。别人一个眼神你就能脑补出一整部宫斗剧，而且结局永远是你输。",
+                traits: ["内心戏丰富", "高度敏感", "自我反省", "悲观主义", "共情能力强"],
+                behaviors: [
+                    { icon: "😔", text: "别人没回消息，你已经开始写遗书了" },
+                    { icon: "🤦", text: "说完一句话后悔三天，觉得自己像个傻子" },
+                    { icon: "😭", text: "别人的成功让你焦虑，你的成功让你怀疑" },
+                    { icon: "😰", text: "还没发生的事情，你已经预演了一百种死法" }
+                ],
+                compatible: { best: ["MONK", "FAKE"], worst: ["BOSS", "SEXY"] }
+            },
+            {
+                code: "BOSS",
+                name: "领导者",
+                emoji: "👑",
+                subtitle: "天生的支配者，办公室的扛把子",
+                match: 88,
+                dimensions: { dominant: 92, decisive: 88, confident: 90, responsible: 85, charismatic: 82 },
+                desc: "你是一个天生的领导者，走路带风，说话带光。在人群中你永远是第一个开口的人，在KTV你永远是切掉别人歌的那个人。你的领导力是与生俱来的，当然你的控制欲也是。",
+                traits: ["果断", "自信", "有气场", "决策力强", "略带强势"],
+                behaviors: [
+                    { icon: "🗣️", text: "开会时你说了算，其他人都是工具人" },
+                    { icon: "💪", text: "什么事情都要掌控，不在你计划内的都是垃圾" },
+                    { icon: "🔥", text: "喜欢指挥别人，不喜欢被指挥" },
+                    { icon: "😤", text: "容忍不了愚蠢，但容忍不了别人比你强" }
+                ],
+                compatible: { best: ["Dior-s", "CTRL"], worst: ["IMSB", "SOLO"] }
+            },
+            {
+                code: "MUM",
+                name: "妈妈型",
+                emoji: "👩",
+                subtitle: "操心命晚期，患者画像",
+                match: 91,
+                dimensions: { caring: 95, worrying: 92, responsible: 90, nurturing: 88, anxious: 85 },
+                desc: "你是一个典型的妈妈型人格。群里有人发\"唉\"，你就开始担心是不是自己惹的祸；朋友没回消息，你已经在想要不要报警。你这辈子最大的愿望就是所有人都在线，所有人都开心。",
+                traits: ["操心", "善良", "敏感", "有爱心", "易焦虑"],
+                behaviors: [
+                    { icon: "🥺", text: "别人叹气你就紧张，开始反思自己" },
+                    { icon: "📱", text: "发消息必回，不回就焦虑到爆炸" },
+                    { icon: "🍵", text: "关心别人吃饭没、睡觉没、心情咋样" },
+                    { icon: "😟", text: "操心所有人的事，唯独忘了自己该吃饭" }
+                ],
+                compatible: { best: ["HHHH", "LOVE-R"], worst: ["CTRL", "BOSS"] }
+            },
+            {
+                code: "FAKE",
+                name: "伪人",
+                emoji: "🎭",
+                subtitle: "社交达人，表演艺术家",
+                match: 89,
+                dimensions: { social: 90, adaptive: 92, manipulative: 85, diplomatic: 88, fake: 95 },
+                desc: "你是一个深谙社交之道的高手。在不同的场合你能切换不同的人格，见人说人话，见鬼说鬼话。你可能是朋友圈里的开心果，也可能是职场上的变色龙。你的演技堪比影帝，就是有时候连自己都信了。",
+                traits: ["社交高手", "情商高", "适应性强", "懂得变通", "略带虚伪"],
+                behaviors: [
+                    { icon: "😊", text: "明明不喜欢，但表面上笑得比谁都开心" },
+                    { icon: "🎪", text: "在不同人面前是不同的样子，自己都不知道哪个是真的" },
+                    { icon: "🤥", text: "\"下次约\"这句话你说了八百遍" },
+                    { icon: "👀", text: "很会察言观色，知道什么话该说什么不该说" }
+                ],
+                compatible: { best: ["JOKE-R", "BOSS"], worst: ["MONK", "IMSB"] }
+            },
+            {
+                code: "DEAD",
+                name: "死者",
+                emoji: "⚰️",
+                subtitle: "精神上已经入土为安",
+                match: 94,
+                dimensions: { lifeless: 95, apathetic: 90, tired: 92, empty: 88, resigned: 85 },
+                desc: "你是一个精神上的死者。每天叫醒你的不是闹钟，是尿意；每天支撑你上班的不是梦想，是全勤奖。你对生活失去了热情，对未来失去了期待，唯一能让你动起来的是外卖到了的提示音。",
+                traits: ["摆烂", "佛系", "低欲望", "精神死亡", "间歇性努力"],
+                behaviors: [
+                    { icon: "😴", text: "周末能躺着绝不坐着，能睡着绝不醒着" },
+                    { icon: "💀", text: "周一到周五是生存，周末是续命" },
+                    { icon: "🛏️", text: "对所有事情都说\"随便\"、\"都行\"、\"无所谓\"" },
+                    { icon: "🥱", text: "能点外卖就不出门，能不出门就不洗头" }
+                ],
+                compatible: { best: ["ZZZZ", "POOR"], worst: ["BOSS", "GOGO"] }
+            },
+            {
+                code: "ZZZZ",
+                name: "装死者",
+                emoji: "😪",
+                subtitle: "睡神转世，困神附体",
+                match: 93,
+                dimensions: { sleepy: 95, lazy: 90, tired: 93, rest: 88, drowsy: 92 },
+                desc: "你是一个随时随地都能睡着的人。开会睡、听课睡、坐公交睡、排队也能睡。你不是在犯困，就是在犯困的路上。你的睡眠质量很好，因为你是真的困，而不是装的。",
+                traits: ["嗜睡", "犯困", "养神", "休息至上", "随时可睡"],
+                behaviors: [
+                    { icon: "😴", text: "每天睡眠时长10小时，起床还是困" },
+                    { icon: "💤", text: "坐着能睡着，站着也能睡着" },
+                    { icon: "☕", text: "咖啡对你来说就是续命水" },
+                    { icon: "🛏️", text: "周末最大的活动就是从床上挪到沙发上" }
+                ],
+                compatible: { best: ["DEAD", "IMFW"], worst: ["GOGO", "BOSS"] }
+            },
+            {
+                code: "GOGO",
+                name: "行者",
+                emoji: "🏃",
+                subtitle: "永动机成精，精力无处安放",
+                match: 87,
+                dimensions: { energetic: 95, restless: 88, active: 90, impulsive: 85, driven: 92 },
+                desc: "你是一个永动机成精的人。别人躺平你在卷，别人睡觉你在浪，你永远有用不完的精力。你喜欢到处浪，到处浪，到处浪。坐不住是你的标签，多动症是你的宿命。",
+                traits: ["精力充沛", "爱浪", "冲动", "行动派", "闲不住"],
+                behaviors: [
+                    { icon: "🔥", text: "周末两天能跑五个地方，不是在玩就是在玩的路上" },
+                    { icon: "💃", text: "闲不下来，一停下来就浑身难受" },
+                    { icon: "🚀", text: "想做什么立刻就做，从不犹豫" },
+                    { icon: "😤", text: "最讨厌的就是\"宅\"这个字" }
+                ],
+                compatible: { best: ["JOKE-R", "HHHH"], worst: ["DEAD", "ZZZZ"] }
+            },
+            {
+                code: "FUCK",
+                name: "草者",
+                emoji: "🌿",
+                subtitle: "嘴上佛系，心里草泥马",
+                match: 96,
+                dimensions: { cynical: 88, innerFuck: 95, patient: 75, rage: 85, facade: 90 },
+                desc: "你是一个表面peace内心草泥马的人。嘴上说着\"没事没事\"，心里已经问候了对方祖宗十八代。你是情绪管理大师，也是内心戏最丰富的人。隐忍是你的技能，憋出内伤是你的日常。",
+                traits: ["佛系脸", "内心狂躁", "隐忍", "憋屈", "演技派"],
+                behaviors: [
+                    { icon: "😐", text: "被气到爆炸，脸上还是一副岁月静好的样子" },
+                    { icon: "😤", text: "心里已经骂了一万遍，嘴上说\"好的呢\"" },
+                    { icon: "💆", text: "深呼吸是你最常用的技能" },
+                    { icon: "🤐", text: "不敢正面刚，只能背后默默生气" }
+                ],
+                compatible: { best: ["IMSB", "WOCI"], worst: ["BOSS", "CTRL"] }
+            },
+            {
+                code: "CTRL",
+                name: "拿捏者",
+                emoji: "🤏",
+                subtitle: "万物皆可拿捏，我就是规矩",
+                match: 86,
+                dimensions: { controlling: 92, perfectionist: 88, demanding: 90, organized: 95, critical: 85 },
+                desc: "你是一个控制欲极强的人。你的人生不允许意外，不允许偏差，不允许失控。你喜欢把一切安排得明明白白，所有事情都要按照你的计划来。和你在一起的人，要么被拿捏，要么在被拿捏的路上。",
+                traits: ["控制欲", "完美主义", "挑剔", "有条理", "强势"],
+                behaviors: [
+                    { icon: "📋", text: "所有事情都要计划，不喜欢意外" },
+                    { icon: "😤", text: "看到别人做得不好就想亲自上手" },
+                    { icon: "🔍", text: "细节控，一个标点符号都不放过" },
+                    { icon: "💢", text: "容忍不了愚蠢，尤其是低级错误" }
+                ],
+                compatible: { best: ["BOSS", "THIN-K"], worst: ["MUM", "FUCK"] }
+            },
+            {
+                code: "HHHH",
+                name: "傻乐者",
+                emoji: "😂",
+                subtitle: "快乐免疫者，笑着活下去",
+                match: 92,
+                dimensions: { happy: 95, simple: 88, optimistic: 92, carefree: 90, humorous: 85 },
+                desc: "你是一个天生的快乐源泉。你的快乐很简单，一碗泡面就能开心半天。你不喜欢想太多，信奉\"今朝有酒今朝醉\"。和你在一起的人都会被你的快乐感染，因为你根本不知道什么叫emo。",
+                traits: ["乐观", "简单", "快乐", "没心没肺", "感染力强"],
+                behaviors: [
+                    { icon: "😄", text: "遇到事情先笑，笑完再说" },
+                    { icon: "🤷", text: "从来不内耗，想不通的事情就不想了" },
+                    { icon: "🍺", text: "没有什么是一顿烧烤解决不了的" },
+                    { icon: "🎉", text: "朋友圈的开心果，负责活跃气氛" }
+                ],
+                compatible: { best: ["GOGO", "LOVE-R"], worst: ["IMSB", "CTRL"] }
+            },
+            {
+                code: "SEXY",
+                name: "尤物",
+                emoji: "😏",
+                subtitle: "行走的荷尔蒙，人间发电站",
+                match: 85,
+                dimensions: { attractive: 90, confident: 95, seductive: 88, charming: 92, confident: 90 },
+                desc: "你是一个自带光环的人。你的存在本身就是一种影响力，无论是外表还是气质，你都散发出一种让人移不开眼的魅力。你知道自己的优势，也善于运用它。在这个看脸的世界，你是赢家。",
+                traits: ["魅力四射", "自信", "有气场", "会放电", "自恋"],
+                behaviors: [
+                    { icon: "😎", text: "走路带风，气场两米八" },
+                    { icon: "💅", text: "自拍永远C位，因为天生丽质难自弃" },
+                    { icon: "😘", text: "会撩人，也会被撩" },
+                    { icon: "🪞", text: "每天欣赏自己的时间比吃饭还长" }
+                ],
+                compatible: { best: ["BOSS", "JOKE-R"], worst: ["POOR", "SOLO"] }
+            },
+            {
+                code: "OJBK",
+                name: "无所谓人",
+                emoji: "😐",
+                subtitle: "真正的佛系鼻祖，万物的终点",
+                match: 97,
+                dimensions: { indifferent: 95, calm: 92, relaxed: 90, unbothered: 95, zen: 88 },
+                desc: "你是一个真正达到\"无所谓\"境界的人。钱没了，无所谓；人走了，无所谓；天塌了，也无所谓。你的人生哲学就是\"都行、可以、没关系\"。你是真正的佛系本系，是摆烂界的祖师爷。",
+                traits: ["佛系", "淡定", "无所谓", "超脱", "心如止水"],
+                behaviors: [
+                    { icon: "🧘", text: "天塌下来都先吃完饭再说" },
+                    { icon: "😶", text: "没有事情能让你生气，真的" },
+                    { icon: "🤷", text: "\"随便\"是你的口头禅" },
+                    { icon: "🌊", text: "心如止水，万物皆空" }
+                ],
+                compatible: { best: ["DEAD", "MONK"], worst: ["BOSS", "CTRL"] }
+            },
+            {
+                code: "POOR",
+                name: "贫穷者",
+                emoji: "💸",
+                subtitle: "钱包比脸还干净的人生",
+                match: 94,
+                dimensions: { broke: 95, frugal: 88, anxious: 90, cheap: 92, poor: 95 },
+                desc: "你是一个被贫穷封印的人。发工资是穷人，封号是穷鬼。你的钱包比你的人生规划还要空洞，你的存款比你的未来还要迷茫。你精通各种省钱大法，是拼多多的忠实用户，是花呗的长期债务人。",
+                traits: ["穷", "省钱", "精打细算", "负债累累", "消费降级"],
+                behaviors: [
+                    { icon: "🤡", text: "工资到手，还完花呗，又变穷光蛋" },
+                    { icon: "🤑", text: "看到价格先乘以2，确认是自己买不起的价格" },
+                    { icon: "💰", text: "最大的愿望是月薪十万，最现实的是月薪三千" },
+                    { icon: "😭", text: "别人买东西看喜好，你买东西看折扣" }
+                ],
+                compatible: { best: ["IMFW", "DEAD"], worst: ["SEXY", "BOSS"] }
+            },
+            {
+                code: "OH-NO",
+                name: "哦不人",
+                emoji: "😱",
+                subtitle: "行走的警报器，行走的乌鸦嘴",
+                match: 88,
+                dimensions: { anxious: 95, pessimistic: 90, worried: 92, fearful: 88, catastrophize: 90 },
+                desc: "你是一个天生的悲观主义者。在你眼里，世界充满了危险和意外。每次出门你都在想会不会踩到香蕉皮，坐飞机你都在想会不会掉下来。你是朋友圈里的警报器，也是最受欢迎的乌鸦嘴。",
+                traits: ["悲观", "焦虑", "担心", "预警", "杞人忧天"],
+                behaviors: [
+                    { icon: "😰", text: "别人感冒你已经在想会不会是绝症" },
+                    { icon: "📢", text: "经常在群里发\"完了完了完了\"" },
+                    { icon: "🔮", text: "最擅长预测最坏的情况" },
+                    { icon: "🆘", text: "自己吓自己是专业技能" }
+                ],
+                compatible: { best: ["MUM", "IMSB"], worst: ["HHHH", "OJBK"] }
+            },
+            {
+                code: "MONK",
+                name: "僧人",
+                emoji: "🧘",
+                subtitle: "精神修行者，肉体苦行僧",
+                match: 82,
+                dimensions: { spiritual: 90, calm: 95, mindful: 92, detached: 88, enlightened: 85 },
+                desc: "你是一个追求精神层面的人。你喜欢思考人生的意义、宇宙的奥妙、存在的价值。你可能读过很多哲学书，信过很多道理，追求内心的平静和自我提升。你是朋友圈里的思想者，也是深夜失眠的重度患者。",
+                traits: ["思考者", "哲学", "内向", "精神追求", "失眠患者"],
+                behaviors: [
+                    { icon: "🤔", text: "经常思考人生的意义是什么" },
+                    { icon: "📚", text: "床头永远有一本翻不完的书" },
+                    { icon: "🌙", text: "深夜容易感性，发一些别人看不懂的朋友圈" },
+                    { icon: "🙏", text: "对物质看得很淡，追求精神富足" }
+                ],
+                compatible: { best: ["OJBK", "SOLO"], worst: ["BOSS", "FAKE"] }
+            },
+            {
+                code: "SHIT",
+                name: "狗屎人",
+                emoji: "💩",
+                subtitle: "踩狗屎运体质，倒霉蛋本蛋",
+                match: 90,
+                dimensions: { unlucky: 95,倒霉: 92, pathetic: 85, cursed: 90,可怜: 88 },
+                desc: "你是一个自带倒霉体质的人。你踩的狗屎比吃过的饭还多，你掉的坑比走过的路还长。你的人生就是一部《我与倒霉的日常》，你的运气差到你怀疑自己是不是被诅咒了。你是朋友圈里的倒霉代言人。",
+                traits: ["倒霉", "运气差", "踩坑", "受伤体质", "水逆本逆"],
+                behaviors: [
+                    { icon: "😅", text: "下雨天没带伞，有伞必丢，丢伞必心痛" },
+                    { icon: "🤕", text: "走路必崴脚，坐椅子必夹屁股" },
+                    { icon: "😭", text: "踩到的狗屎比中过的奖多" },
+                    { icon: "💀", text: "喝凉水塞牙缝，吃豆腐硌牙" }
+                ],
+                compatible: { best: ["IMSB", "POOR"], worst: ["SEXY", "BOSS"] }
+            },
+            {
+                code: "THAN-K",
+                name: "感恩者",
+                emoji: "🙏",
+                subtitle: "谢谢党谢谢国家谢谢CCTV",
+                match: 85,
+                dimensions: { grateful: 95, polite: 90, humble: 92, thankful: 95, kind: 88 },
+                desc: "你是一个懂得感恩的人。你对所有帮助过你的人心存感激，你对生活的小确幸心怀感恩。你说话带\"谢谢\"，做事讲\"请\"，你是朋友圈里最有礼貌的人，也是最容易被打动的人。",
+                traits: ["感恩", "礼貌", "谦虚", "善良", "容易被感动"],
+                behaviors: [
+                    { icon: "🙏", text: "收到外卖先说谢谢，无论多饿" },
+                    { icon: "😭", text: "看个公益广告都能哭得稀里哗啦" },
+                    { icon: "💐", text: "记得所有帮助过你的人，会找机会回报" },
+                    { icon: "🤗", text: "经常对身边的人表达感谢" }
+                ],
+                compatible: { best: ["MUM", "HHHH"], worst: ["CTRL", "BOSS"] }
+            },
+            {
+                code: "MALO",
+                name: "吗喽",
+                emoji: "🐒",
+                subtitle: "牛马的另一面，吗喽的自我修养",
+                match: 93,
+                dimensions: { hardworking: 88, oppressed: 92, tired: 90, resigned: 88, struggling: 95 },
+                desc: "你是一个被生活反复蹂躏的打工人。你的人生格言是\"只要干不死，就往死里干\"。你上班像上坟，加班像加班。你是老板眼中的好员工，家庭里的顶梁柱，唯独不是自己人生的主角。",
+                traits: ["打工人", "社畜", "忍耐", "坚持", "苦涩"],
+                behaviors: [
+                    { icon: "😩", text: "周一到周五是生存，周末续命是意外收获" },
+                    { icon: "💼", text: "加班是常态，不加班是不正常" },
+                    { icon: "😭", text: "工资永远不够花，梦想永远是明天的事" },
+                    { icon: "😤", text: "嘴上骂老板，第二天还是准时打卡" }
+                ],
+                compatible: { best: ["POOR", "DEAD"], worst: ["SEXY", "GOGO"] }
+            },
+            {
+                code: "ATM-er",
+                name: "送钱者",
+                emoji: "🏧",
+                subtitle: "行走的人形ATM，人间散财童子",
+                match: 87,
+                dimensions: { generous: 90, spending: 95, impulsive: 88, broke: 90, giving: 92 },
+                desc: "你是一个控制不住消费的人。钱包在你身上就是一个中转站，钱只是路过你然后流向商家。你的钱永远不够花，你的购物车永远满着，你是电商平台最受欢迎的用户，是月光族的最佳代言人。",
+                traits: ["月光", "冲动消费", "大方", "购物狂", "钱包漏风"],
+                behaviors: [
+                    { icon: "🛒", text: "看到促销不买就难受，买了更难受" },
+                    { icon: "💳", text: "花呗额度永远是被提前用完的那个" },
+                    { icon: "📦", text: "收快递的快乐比拆快递还期待" },
+                    { icon: "😭", text: "每次发誓下次不买，下次一定买更多" }
+                ],
+                compatible: { best: ["HHHH", "JOKE-R"], worst: ["POOR", "CTRL"] }
+            },
+            {
+                code: "THIN-K",
+                name: "思考者",
+                emoji: "🤯",
+                subtitle: "想太多星人，思想的巨人行动的矮子",
+                match: 91,
+                dimensions: { overthinking: 95, analytical: 90, indecisive: 92, thoughtful: 88, anxious: 85 },
+                desc: "你是一个想太多的人。一件事你能想出一百种可能，一个决定你能纠结三天。你的大脑24小时不间断运转，你的内心戏比任何一部电视剧都精彩。你是朋友圈里的思想家，也是行动上的矮子。",
+                traits: ["想太多", "纠结", "分析帝", "决定困难", "内心戏丰富"],
+                behaviors: [
+                    { icon: "🤔", text: "买件衣服能想三天，最后还是没买" },
+                    { icon: "💭", text: "别人一句话你能脑补出一整部剧" },
+                    { icon: "😰", text: "还没发生的事情，已经在脑子里过完了一生" },
+                    { icon: "⏰", text: "做决定之前需要充分的时间（和更多的纠结）" }
+                ],
+                compatible: { best: ["MONK", "CTRL"], worst: ["GOGO", "HHHH"] }
+            },
+            {
+                code: "SOLO",
+                name: "孤儿",
+                emoji: "👻",
+                subtitle: "社交绝缘体，独行侠本侠",
+                match: 89,
+                dimensions: { lonely: 90, introverted: 95, isolated: 85, independent: 92, solitary: 88 },
+                desc: "你是一个享受独处的人。你的社交圈子很小，你的微信置顶永远是自己。你不喜欢无效社交，不擅长主动聊天，你是朋友圈里的幽灵，是群聊里的潜水冠军。孤独对你来说不是惩罚，而是充电方式。",
+                traits: ["社恐", "独处", "内向", "独立", "高冷"],
+                behaviors: [
+                    { icon: "🫥", text: "群里永远潜水，存在感为零" },
+                    { icon: "💬", text: "能发文字绝不发语音，能不说话绝不开口" },
+                    { icon: "🏠", text: "周末能不出门就不出门，出门也是自己" },
+                    { icon: "📱", text: "微信消息回复率低于10%（不包括工作群）" }
+                ],
+                compatible: { best: ["MONK", "OJBK"], worst: ["BOSS", "SEXY"] }
+            },
+            {
+                code: "LOVE-R",
+                name: "多情者",
+                emoji: "💕",
+                subtitle: "恋爱脑本脑，海王/海后预备役",
+                match: 86,
+                dimensions: { romantic: 90, emotional: 95, dependent: 88, passionate: 92, yearning: 90 },
+                desc: "你是一个典型的恋爱脑。你相信爱情，渴望爱情，为爱情可以放弃一切。你的感情来得快去得也快，你的眼泪多得可以浇花。你是朋友圈里的情感大师，也是最容易受伤的那个人。",
+                traits: ["恋爱脑", "多情", "感性", "情绪化", "渴望被爱"],
+                behaviors: [
+                    { icon: "💕", text: "一谈恋爱就上头，上头了就掏心掏肺" },
+                    { icon: "😭", text: "分手后要死要活，三天后又满血复活" },
+                    { icon: "📱", text: "每天翻八百遍对方朋友圈，寻找爱过的证据" },
+                    { icon: "💔", text: "明知道是渣男/渣女，还是舍不得放手" }
+                ],
+                compatible: { best: ["HHHH", "MUM"], worst: ["MONK", "CTRL"] }
+            },
+            {
+                code: "WOCI",
+                name: "握草人",
+                emoji: "🤯",
+                subtitle: "每天都有新震惊，世界太奇妙",
+                match: 88,
+                dimensions: { shocked: 95, dramatic: 90, expressive: 88, reactive: 92, exaggerating: 85 },
+                desc: "你是一个很容易被震惊的人。无论是社会新闻还是身边小事，你都能发出惊天动地的\"卧槽\"声。你的表情包永远够用，你的反应永远夸张，你的人生永远在\"握草\"和\"无语\"之间切换。",
+                traits: ["震惊", "夸张", "Drama", "表情包达人", "大惊小怪"],
+                behaviors: [
+                    { icon: "😱", text: "看到任何新闻都能震惊半天" },
+                    { icon: "🤭", text: "\"卧槽\"是你的口头禅，一天说八百遍" },
+                    { icon: "📱", text: "第一时间转发震惊体新闻到家庭群" },
+                    { icon: "😭", text: "明明是小事，你表现得像天塌了一样" }
+                ],
+                compatible: { best: ["HHHH", "JOKE-R"], worst: ["MONK", "OJBK"] }
+            },
+            {
+                code: "DRUN-K",
+                name: "酒鬼",
+                emoji: "🍺",
+                subtitle: "何以解忧，唯有喝酒",
+                match: 83,
+                dimensions: { drinking: 95, social: 85, emotional: 88, release: 90, problematic: 85 },
+                desc: "你是一个喜欢喝酒的人。开心了喝，不开心了更喝，酒是你的快乐源泉，也是你的情感出口。你可能在微醺状态下做过很多疯狂的事，你的朋友圈经常有酒局照片，酒是你社交的润滑剂。",
+                traits: ["爱喝酒", "夜猫子", "豪爽", "借酒浇愁", "酒后话多"],
+                behaviors: [
+                    { icon: "🍻", text: "每天最期待的就是下班喝一杯" },
+                    { icon: "😵", text: "喝多了喜欢给人发消息，然后后悔" },
+                    { icon: "🤮", text: "喝断片的次数比清醒的周末还多" },
+                    { icon: "🎉", text: "任何节日都是喝酒的理由" }
+                ],
+                compatible: { best: ["HHHH", "GOGO"], worst: ["MONK", "THAN-K"] }
+            },
+            {
+                code: "IMFW",
+                name: "废物",
+                emoji: "🥴",
+                subtitle: "干啥啥不行，吃饭第一名",
+                match: 95,
+                dimensions: { useless: 95, lazy: 90, incompetent: 88, hopeless: 92, resigned: 90 },
+                desc: "你是一个彻底的废物。你知道自己不行，你接受自己不行，你懒得让自己行。你的人生目标就是当一条咸鱼，不求大富大贵，只求安稳躺平。你是废物界的标杆，是摆烂界的模范生。",
+                traits: ["废物", "咸鱼", "摆烂", "认命", "无欲无求"],
+                behaviors: [
+                    { icon: "🛋️", text: "最大的能力就是躺着" },
+                    { icon: "😴", text: "能不动就不动，能躺着绝不坐着" },
+                    { icon: "🤷", text: "别人问你能做什么，你只能回答\"吃饭\"" },
+                    { icon: "😭", text: "想努力但是懒得努力" }
+                ],
+                compatible: { best: ["DEAD", "ZZZZ"], worst: ["BOSS", "GOGO"] }
+            },
+            {
+                code: "JOKE-R",
+                name: "小丑",
+                emoji: "🃏",
+                subtitle: "负责搞笑，我是认真的",
+                match: 90,
+                dimensions: { humorous: 95, entertaining: 92, selfDeprecating: 88, fun: 90, clown: 95 },
+                desc: "你是一个天生的喜剧人。你的存在就是为了让别人开心，你的嘴永远比脑子快，你的搞笑永远是不由自主的。你可能是朋友圈里的气氛组组长，是群聊里的表情包大王，是深夜emo者的快乐源泉。",
+                traits: ["搞笑", "幽默", "自嘲", "开心果", "嘴贱"],
+                behaviors: [
+                    { icon: "🤡", text: "经常自嘲自黑，用自己的尴尬逗笑别人" },
+                    { icon: "😂", text: "说话永远比脑子快，经常说完就后悔" },
+                    { icon: "🎭", text: "明明很难过，还是想逗别人笑" },
+                    { icon: "😅", text: "用幽默化解一切尴尬，包括自己的尴尬" }
+                ],
+                compatible: { best: ["HHHH", "FAKE"], worst: ["MONK", "THAN-K"] }
+            },
+            {
+                code: "Dior-s",
+                name: "屌丝",
+                emoji: "🙈",
+                subtitle: "高富帅/白富美绝缘体",
+                match: 92,
+                dimensions: { lowStatus: 92, unlucky: 85, poor: 88, pathetic: 90, hopeless: 88 },
+                desc: "你是一个典型的屌丝。你的条件永远差一点，你的机会永远溜走，你的人生永远在\"差一点\"中度过。你可能是相亲市场的常败将军，是恋爱市场的滞销货，是朋友圈里最不起眼的那一个。",
+                traits: ["屌丝", "卑微", "舔狗", "备胎", "不幸"],
+                behaviors: [
+                    { icon: "💔", text: "表白永远被发好人卡" },
+                    { icon: "😭", text: "追的人永远追不到，不理你的人永远高冷" },
+                    { icon: "🗿", text: "在喜欢的人面前永远卑微" },
+                    { icon: "🥺", text: "群聊永远被忽略，发消息永远没人回" }
+                ],
+                compatible: { best: ["IMSB", "IMFW"], worst: ["SEXY", "BOSS"] }
+            },
+            {
+                code: "COOL",
+                name: "冷酷者",
+                emoji: "🧊",
+                subtitle: "行走的冰箱，高冷本冷",
+                match: 84,
+                dimensions: { cold: 95, distant: 88, aloof: 92, reserved: 90, icy: 85 },
+                desc: "你是一个冷酷的人。你的脸就是一张生人勿近的招牌，你的眼神能冻住一切热情。你说话简短直接，从不废话；你社交冷淡，从不主动。你是朋友圈里的冰山，是社交场合的制冷剂。",
+                traits: ["高冷", "冷淡", "话少", "神秘", "难接近"],
+                behaviors: [
+                    { icon: "😐", text: "表情永远只有一个，微笑都是奢侈" },
+                    { icon: "💤", text: "群聊永远不参与，潜水都不愿意" },
+                    { icon: "🚫", text: "有人搭话只想逃，不想应付" },
+                    { icon: "❄️", text: "你的冷漠能冻住任何热情" }
+                ],
+                compatible: { best: ["SOLO", "MONK"], worst: ["HHHH", "LOVE-R"] }
+            },
+            {
+                code: "SAGE",
+                name: "智者",
+                emoji: "🧙",
+                subtitle: "人间清醒，透彻得可怕",
+                match: 86,
+                dimensions: { wise: 95, perceptive: 92, insightful: 90, clear: 88, enlightened: 85 },
+                desc: "你是一个看透一切的人。你对人生的本质看得太清楚，你对社会规则了如指掌，你对自己有清醒的认知。你是朋友圈里的人生导师，是深夜倾诉的首选对象，是看破不说破的大师。",
+                traits: ["通透", "清醒", "洞察", "理性", "看透"],
+                behaviors: [
+                    { icon: "👁️", text: "一眼看穿别人的小心思" },
+                    { icon: "💡", text: "经常说一些让人恍然大悟的话" },
+                    { icon: "🎯", text: "什么问题都能分析得头头是道" },
+                    { icon: "🧠", text: "自己的人生也看得很开" }
+                ],
+                compatible: { best: ["MONK", "CTRL"], worst: ["HHHH", "WOCI"] }
+            },
+            {
+                code: "CUTE",
+                name: "可爱怪",
+                emoji: "🥺",
+                subtitle: "萌即正义，可爱即真理",
+                match: 87,
+                dimensions: { cute: 95, innocent: 90, adorable: 92, pure: 88, sweet: 90 },
+                desc: "你是一个可爱的人。你的存在本身就是一种治愈，你的言行总是带着萌点，你的朋友圈总是充满点赞。你可能是社恐但很可爱的那种，是那种让人忍不住想保护的存在。",
+                traits: ["可爱", "软萌", "天真", "无害", "治愈"],
+                behaviors: [
+                    { icon: "🥰", text: "说话自带萌点，连骂人都像撒娇" },
+                    { icon: "🧸", text: "喜欢可爱的东西，收藏夹里全是表情包" },
+                    { icon: "😳", text: "很容易害羞，脸红是常态" },
+                    { icon: "💕", text: "经常被夸可爱，被夸就会很开心" }
+                ],
+                compatible: { best: ["HHHH", "LOVE-R"], worst: ["BOSS", "CTRL"] }
+            },
+            {
+                code: "EDGY",
+                name: "叛逆者",
+                emoji: "😈",
+                subtitle: "不按套路出牌，反骨仔本仔",
+                match: 81,
+                dimensions: { rebellious: 95, contrarian: 90, edgy: 92, provocative: 88, defiant: 90 },
+                desc: "你是一个叛逆的人。你不喜欢随大流，你讨厌被定义，你想证明自己与众不同。你可能是朋友圈里的杠精，是评论区里的刺头，是所有规则的挑战者。你的存在就是为了打破常规。",
+                traits: ["叛逆", "反骨", "杠精", "特立独行", "不服管"],
+                behaviors: [
+                    { icon: "😤", text: "最讨厌别人说\"大家都是这样\"" },
+                    { icon: "🤨", text: "别人说往东你偏要往西" },
+                    { icon: "🖕", text: "规则在你眼里就是用来打破的" },
+                    { icon: "🔥", text: "喜欢挑战权威，怼天怼地怼空气" }
+                ],
+                compatible: { best: ["JOKE-R", "GOGO"], worst: ["BOSS", "CTRL"] }
+            },
+            {
+                code: "NOBLE",
+                name: "高贵人",
+                emoji: "👸",
+                subtitle: "精致的利己主义者",
+                match: 78,
+                dimensions: { elegant: 90, refined: 92, demanding: 88, picky: 90, sophisticated: 85 },
+                desc: "你是一个追求精致生活的人。你有自己的生活标准，你有明确的审美追求，你不甘于平庸，不屑于将就。你可能是朋友圈里的精致代表，是那种\"便宜东西不要\"的生活态度践行者。",
+                traits: ["精致", "挑剔", "品质", "讲究", "格调"],
+                behaviors: [
+                    { icon: "✨", text: "便宜的东西你看不上，看上的东西你买不起" },
+                    { icon: "🎨", text: "对生活质量有要求，不能将就" },
+                    { icon: "💅", text: "出门要打扮，不能邋遢见人" },
+                    { icon: "☕", text: "喝咖啡要手冲，吃Brunch要拍照" }
+                ],
+                compatible: { best: ["SEXY", "BOSS"], worst: ["POOR", "DEAD"] }
+            },
+            {
+                code: "GHOST",
+                name: "幽灵人",
+                emoji: "👤",
+                subtitle: "来无影去无踪，社交幽灵",
+                match: 85,
+                dimensions: { invisible: 95, ghosting: 92, absent: 88, vanishing: 90, disappeared: 95 },
+                desc: "你是一个社交幽灵。你经常消失，经常不回消息，经常人间蒸发。你可能是已读不回专业户，是群聊消失冠军，是那种突然就不联系了的神秘人物。你的出现和消失一样让人捉摸不透。",
+                traits: ["幽灵", "消失", "已读不回", "神秘", "断联"],
+                behaviors: [
+                    { icon: "💨", text: "不回消息是常态，回消息是意外" },
+                    { icon: "👻", text: "经常突然消失，消失得毫无征兆" },
+                    { icon: "📵", text: "有时候会突然断联，所有人都找不到" },
+                    { icon: "😶", text: "没有告别就是你的告别方式" }
+                ],
+                compatible: { best: ["SOLO", "OJBK"], worst: ["MUM", "LOVE-R"] }
+            }
+        ];
+
+        // 35道沙雕测试题目
+        const questions = [
+            {
+                text: "早上醒来，你的第一反应是什么？",
+                options: [
+                    { text: "看看手机几点了，反正也起不来", scores: { DEAD: 3, ZZZZ: 3, IMFW: 2 } },
+                    { text: "完蛋了要迟到了！！！", scores: { MALO: 3, "OH-NO": 2, BOSS: 1 } },
+                    { text: "人生的意义是什么...", scores: { MONK: 3, IMSB: 2, "THIN-K": 2 } },
+                    { text: "今天吃什么好呢？", scores: { HHHH: 2, "ATM-er": 2, POOR: 1 } },
+                    { text: "不管了先刷会儿手机", scores: { GHOST: 2, DEAD: 2, SOLO: 2 } }
+                ]
+            },
+            {
+                text: "朋友突然发消息说\"在吗\"，你怎么想？",
+                options: [
+                    { text: "完了完了，他找我肯定没好事", scores: { IMSB: 3, "OH-NO": 3, MUM: 2 } },
+                    { text: "又要来借钱了还是来吐槽？", scores: { FUCK: 3, IMFW: 2, SOLO: 1 } },
+                    { text: "哦，秒回显得我太闲了，等两分钟再回", scores: { COOL: 3, GHOST: 2, CTRL: 2 } },
+                    { text: "啊？他怎么突然找我？是我做了什么吗？", scores: { IMSB: 3, MUM: 2, "THIN-K": 2 } },
+                    { text: "已读不回，等他说什么事再说", scores: { GHOST: 3, COOL: 2, SOLO: 2 } }
+                ]
+            },
+            {
+                text: "你在群里发了一条消息，没人理你，你会？",
+                options: [
+                    { text: "假装什么都没发生，删了当没发", scores: { GHOST: 3, COOL: 2, SOLO: 2 } },
+                    { text: "疯狂刷其他消息试图掩盖尴尬", scores: { "JOKE-R": 3, WOCI: 2, FAKE: 2 } },
+                    { text: "算了，反正也没人care我", scores: { IMSB: 3, "DIOR-s": 3, DEAD: 2 } },
+                    { text: "肯定是网络问题！不是我不够有趣！", scores: { "JOKE-R": 2, FAKE: 2, HHHH: 2 } },
+                    { text: "暗暗发誓以后再也不发言了（第二天继续发）", scores: { IMFW: 3, "DIOR-s": 2, LOVER: 2 } }
+                ]
+            },
+            {
+                text: "你吃饭的时候最常做的事是什么？",
+                options: [
+                    { text: "必须配一个下饭剧/综艺/短视频", scores: { ZZZZ: 2, DEAD: 2, IMFW: 2 } },
+                    { text: "先拍照发朋友圈，饭都凉了", scores: { NOBLE: 3, "ATM-er": 2, "JOKE-R": 2 } },
+                    { text: "一个人吃就随便对付，有朋友就好好吃", scores: { SOLO: 2, HHHH: 2, MUM: 2 } },
+                    { text: "边吃边算今天又花了多少钱", scores: { POOR: 3, MALO: 2, CTRL: 2 } },
+                    { text: "吃得太投入，什么都想不起来", scores: { HHHH: 2, "DRUN-K": 2, IMFW: 2 } }
+                ]
+            },
+            {
+                text: "你觉得自己最像哪种动物？",
+                options: [
+                    { text: "猫 - 傲娇、高冷、想理就理不想理就睡", scores: { COOL: 3, SOLO: 2, GHOST: 2 } },
+                    { text: "狗 - 热情、忠诚、容易被骗", scores: { HHHH: 2, "THAN-K": 3, "DIOR-s": 2 } },
+                    { text: "考拉 - 慢吞吞、整天睡觉、没什么存在感", scores: { ZZZZ: 3, DEAD: 2, IMFW: 2 } },
+                    { text: "狐狸 - 聪明、狡猾、有点假", scores: { FAKE: 3, CTRL: 2, EDGY: 2 } },
+                    { text: "老虎 - 霸气、有气场、支配欲强", scores: { BOSS: 3, SEXY: 2, CTRL: 2 } }
+                ]
+            },
+            {
+                text: "周末你更想？",
+                options: [
+                    { text: "在家躺尸，谁都别找我", scores: { DEAD: 3, ZZZZ: 3, GHOST: 2 } },
+                    { text: "出去玩！必须浪！不然对不起自己！", scores: { GOGO: 3, HHHH: 2, "DRUN-K": 2 } },
+                    { text: "在家看书/学习/思考人生（实际上刷手机）", scores: { MONK: 3, "THIN-K": 2, IMFW: 2 } },
+                    { text: "和朋友约会/吃饭/逛街", scores: { FAKE: 2, LOVER: 2, HHHH: 2 } },
+                    { text: "加班搞钱，躺平可耻", scores: { BOSS: 2, MALO: 3, POOR: 2 } }
+                ]
+            },
+            {
+                text: "你网购时最常干的事？",
+                options: [
+                    { text: "加购物车→等降价→降价了又犹豫→失效了", scores: { "THIN-K": 3, POOR: 2, IMFW: 2 } },
+                    { text: "看到促销就走不动道，买回来又后悔", scores: { "ATM-er": 3, HHHH: 2, POOR: 2 } },
+                    { text: "反复比价三家，最后选最便宜的", scores: { POOR: 3, CTRL: 2, MALO: 2 } },
+                    { text: "看上了就买，钱包是什么不知道", scores: { "ATM-er": 3, HHHH: 2, SEXY: 2 } },
+                    { text: "只在有需要的时候买，绝不乱花钱", scores: { CTRL: 2, OJBK: 2, MONK: 2 } }
+                ]
+            },
+            {
+                text: "当你一个人走在路上突然摔了一跤，你会？",
+                options: [
+                    { text: "假装没事人一样站起来继续走", scores: { COOL: 3, GHOST: 2, DEAD: 2 } },
+                    { text: "原地躺一会儿，反正也没人认识我", scores: { IMFW: 3, DEAD: 2, OJBK: 2 } },
+                    { text: "心里疯狂骂街，嘴上还要假装没发生", scores: { FUCK: 3, WOCI: 2, "JOKE-R": 2 } },
+                    { text: "赶紧看看有没有人看到，祈祷没人发现", scores: { IMSB: 3, "JOKE-R": 2, "DIOR-s": 2 } },
+                    { text: "笑出声来，妈的今天真倒霉", scores: { SHIT: 3, HHHH: 2, WOCI: 2 } }
+                ]
+            },
+            {
+                text: "你理想中的退休生活是？",
+                options: [
+                    { text: "环游世界，把年轻时没去过的地方都走一遍", scores: { GOGO: 3, SEXY: 2, HHHH: 2 } },
+                    { text: "在家种花养猫遛狗，偶尔和老友聚会", scores: { SOLO: 2, OJBK: 3, DEAD: 2 } },
+                    { text: "继续工作，不工作我活着还有什么意义", scores: { BOSS: 3, MALO: 2, CTRL: 2 } },
+                    { text: "每天睡到自然醒，想干嘛干嘛", scores: { DEAD: 3, ZZZZ: 3, IMFW: 2 } },
+                    { text: "找个深山老林，思考一下人生", scores: { MONK: 3, SOLO: 2, COOL: 2 } }
+                ]
+            },
+            {
+                text: "你和朋友吵架了，你会？",
+                options: [
+                    { text: "先道歉，即使不觉得自己有错", scores: { MUM: 3, "THAN-K": 2, HHHH: 2 } },
+                    { text: "冷战，谁先开口谁是狗", scores: { COOL: 3, GHOST: 2, EDGY: 2 } },
+                    { text: "疯狂反思是不是自己的问题", scores: { IMSB: 3, "THIN-K": 2, MUM: 2 } },
+                    { text: "算了，随便吧，反正也不在乎", scores: { OJBK: 3, DEAD: 2, GHOST: 2 } },
+                    { text: "找个共同朋友评理", scores: { LOVER: 2, BOSS: 2, "JOKE-R": 2 } }
+                ]
+            },
+            {
+                text: "你手机里的App使用时长排名？",
+                options: [
+                    { text: "微信第一、短视频第二、工作软件第三", scores: { MALO: 3, GHOST: 2, IMFW: 2 } },
+                    { text: "短视频/社交软件霸榜，微信算什么", scores: { GOGO: 2, HHHH: 2, "ATM-er": 2 } },
+                    { text: "工作软件第一，因为我是个卷王", scores: { MALO: 3, BOSS: 2, CTRL: 2 } },
+                    { text: "阅读/学习App占据榜首（虽然经常没打开）", scores: { MONK: 2, "THIN-K": 2, IMFW: 2 } },
+                    { text: "手机主要用于睡觉和打游戏", scores: { DEAD: 2, ZZZZ: 2, IMFW: 3 } }
+                ]
+            },
+            {
+                text: "你给别人发消息最常用什么结尾？",
+                options: [
+                    { text: "\"好的\" \"收到\" \"OK\" - 越简短越好", scores: { COOL: 3, GHOST: 2, SOLO: 2 } },
+                    { text: "必须带表情包，不然显得太冷", scores: { "JOKE-R": 3, HHHH: 2, FAKE: 2 } },
+                    { text: "\"好的呢~\" \"好嘞！\" - 可爱又亲切", scores: { CUTE: 3, MUM: 2, FAKE: 2 } },
+                    { text: "不结尾，让对方自己去体会", scores: { GHOST: 3, COOL: 2, EDGY: 2 } },
+                    { text: "一连串感叹号+表情表示热情", scores: { HHHH: 3, WOCI: 2, "ATM-er": 2 } }
+                ]
+            },
+            {
+                text: "当别人夸你时，你的第一反应是？",
+                options: [
+                    { text: "谢谢（但心里在想他是不是在讽刺我）", scores: { IMSB: 3, "THIN-K": 2, FUCK: 2 } },
+                    { text: "谢谢！你也超棒的！", scores: { "THAN-K": 3, HHHH: 2, FAKE: 2 } },
+                    { text: "那当然（傲娇脸）", scores: { NOBLE: 3, SEXY: 2, BOSS: 2 } },
+                    { text: "啊？真的吗？你不是在安慰我吧？", scores: { IMSB: 3, "DIOR-s": 2, MUM: 2 } },
+                    { text: "谢谢（面无表情）", scores: { COOL: 3, GHOST: 2, SOLO: 2 } }
+                ]
+            },
+            {
+                text: "你在KTV里通常扮演什么角色？",
+                options: [
+                    { text: "麦霸本霸，一晚上唱三十二首", scores: { BOSS: 3, GOGO: 2, "DRUN-K": 2 } },
+                    { text: "角落里的气氛组，只负责鼓掌和尖叫", scores: { SOLO: 2, GHOST: 2, CUTE: 2 } },
+                    { text: "点歌五分钟，唱歌三秒钟，然后切歌", scores: { "JOKE-R": 3, HHHH: 2, FAKE: 2 } },
+                    { text: "低头玩手机，偶尔跟着哼两句", scores: { DEAD: 2, ZZZZ: 2, IMFW: 2 } },
+                    { text: "坐在角落等人来搭话", scores: { COOL: 2, SEXY: 2, SOLO: 2 } }
+                ]
+            },
+            {
+                text: "你睡觉前最后一件事通常是？",
+                options: [
+                    { text: "刷手机，不知不觉就凌晨两点了", scores: { ZZZZ: 3, DEAD: 2, IMFW: 2 } },
+                    { text: "想今天发生的事，想着想着就睡不着了", scores: { "THIN-K": 3, IMSB: 2, MONK: 2 } },
+                    { text: "给自己列明天的计划（通常完不成）", scores: { CTRL: 2, "THIN-K": 2, MALO: 2 } },
+                    { text: "关灯睡觉，老年作息", scores: { OJBK: 2, DEAD: 2, ZZZZ: 2 } },
+                    { text: "发一条深夜感慨的朋友圈然后秒删", scores: { MONK: 2, "JOKE-R": 2, LOVER: 2 } }
+                ]
+            },
+            {
+                text: "如果你是一瓶饮料，你觉得自己是？",
+                options: [
+                    { text: "白开水 - 平淡无奇但离不开", scores: { OJBK: 3, SOLO: 2, DEAD: 2 } },
+                    { text: "可乐 - 刺激、带气、让人快乐", scores: { HHHH: 3, GOGO: 2, SEXY: 2 } },
+                    { text: "咖啡 - 苦但提神，有点上瘾", scores: { MALO: 3, MONK: 2, BOSS: 2 } },
+                    { text: "奶茶 - 甜甜的，让人快乐但会长胖", scores: { CUTE: 3, "ATM-er": 2, HHHH: 2 } },
+                    { text: "酒 - 快乐的时候喝，难过的时候更喝", scores: { "DRUN-K": 3, LOVER: 2, IMFW: 2 } }
+                ]
+            },
+            {
+                text: "你上厕所的时候不带什么？",
+                options: [
+                    { text: "手机 - 这太不卫生了", scores: { OJBK: 2, CTRL: 3, NOBLE: 2 } },
+                    { text: "时间观念 - 进去就是半小时", scores: { ZZZZ: 2, DEAD: 2, "THIN-K": 2 } },
+                    { text: "面子 - 什么姿势都可以", scores: { IMFW: 3, DEAD: 2, OJBK: 2 } },
+                    { text: "同事/室友 - 占着厕所等人真的很烦", scores: { SHIT: 2, MALO: 2, "OH-NO": 2 } },
+                    { text: "脑子 - 进去就是纯放空", scores: { ZZZZ: 2, GHOST: 2, IMFW: 2 } }
+                ]
+            },
+            {
+                text: "你最害怕什么？",
+                options: [
+                    { text: "贫穷和没钱花", scores: { POOR: 3, MALO: 2, "ATM-er": 2 } },
+                    { text: "别人不喜欢我/被孤立", scores: { IMSB: 3, MUM: 2, LOVER: 2 } },
+                    { text: "人生没有意义/一眼望到头", scores: { MONK: 3, "THIN-K": 2, DEAD: 2 } },
+                    { text: "各种意外和不幸（想太多）", scores: { "OH-NO": 3, IMSB: 2, SHIT: 2 } },
+                    { text: "平庸地过完一生", scores: { EDGY: 3, BOSS: 2, SEXY: 2 } }
+                ]
+            },
+            {
+                text: "你觉得自己最大的优点是？",
+                options: [
+                    { text: "善良/有爱心/乐于助人", scores: { "THAN-K": 3, MUM: 2, CUTE: 2 } },
+                    { text: "聪明/有头脑/分析能力强", scores: { SAGE: 3, "THIN-K": 2, CTRL: 2 } },
+                    { text: "有趣/幽默/能逗人开心", scores: { "JOKE-R": 3, HHHH: 2, WOCI: 2 } },
+                    { text: "努力/上进/不服输", scores: { MALO: 3, BOSS: 2, GOGO: 2 } },
+                    { text: "真诚/不装/做自己", scores: { EDGY: 2, MONK: 2, OJBK: 2 } }
+                ]
+            },
+            {
+                text: "你觉得自己最大的缺点是？",
+                options: [
+                    { text: "太敏感/想太多/容易内耗", scores: { IMSB: 3, "THIN-K": 2, MUM: 2 } },
+                    { text: "太懒/拖延/执行力差", scores: { IMFW: 3, ZZZZ: 2, DEAD: 2 } },
+                    { text: "太穷/没资源/起点低", scores: { POOR: 3, "DIOR-s": 2, MALO: 2 } },
+                    { text: "太直/不会说话/情商低", scores: { COOL: 2, EDGY: 2, SOLO: 2 } },
+                    { text: "太善良/不懂拒绝/容易被利用", scores: { "THAN-K": 3, MUM: 2, IMSB: 2 } }
+                ]
+            },
+            {
+                text: "如果你能隐身一天，你会？",
+                options: [
+                    { text: "去偷听各种八卦，看看谁背后说我坏话", scores: { FAKE: 3, "THIN-K": 2, "JOKE-R": 2 } },
+                    { text: "潜入公司财务部看看老板工资多少", scores: { MALO: 2, EDGY: 2, "DRUN-K": 2 } },
+                    { text: "默默跟在喜欢的人身后一天", scores: { "DIOR-s": 3, LOVER: 2, SOLO: 2 } },
+                    { text: "找个没人的地方躺一天", scores: { DEAD: 3, ZZZZ: 2, IMFW: 2 } },
+                    { text: "不给社会添麻烦了，还是睡觉吧", scores: { OJBK: 2, DEAD: 2, GHOST: 2 } }
+                ]
+            },
+            {
+                text: "你在海底捞最常做的事是？",
+                options: [
+                    { text: "等位的时候做美甲/擦皮鞋 - 充分利用时间", scores: { CTRL: 2, MALO: 2, HHHH: 2 } },
+                    { text: "和服务员聊天，把人家问成朋友", scores: { HHHH: 3, FAKE: 2, MUM: 2 } },
+                    { text: "看隔壁桌的生日惊喜表演，假装不认识", scores: { "JOKE-R": 2, GHOST: 2, COOL: 2 } },
+                    { text: "和服务员要各种东西：头绳、眼镜布、湿纸巾...", scores: { MUM: 2, HHHH: 2, POOR: 2 } },
+                    { text: "专注吃火锅，什么都不想", scores: { OJBK: 2, DEAD: 2, IMFW: 2 } }
+                ]
+            },
+            {
+                text: "你被老板当众批评了，你会？",
+                options: [
+                    { text: "当场怼回去，老子不干了", scores: { EDGY: 3, BOSS: 2, FUCK: 2 } },
+                    { text: "表面点头哈腰，心里已经在写辞职信了", scores: { MALO: 3, FUCK: 2, DEAD: 2 } },
+                    { text: "默默承受，觉得是不是自己真的做得不好", scores: { IMSB: 3, MUM: 2, "THAN-K": 2 } },
+                    { text: "面无表情假装没听到", scores: { COOL: 3, GHOST: 2, OJBK: 2 } },
+                    { text: "回家哭一场，然后第二天继续上班", scores: { LOVER: 2, IMFW: 2, MALO: 2 } }
+                ]
+            },
+            {
+                text: "你做梦通常梦到什么？",
+                options: [
+                    { text: "考试/工作/Deadline - 梦里都在卷", scores: { MALO: 3, "THIN-K": 2, "OH-NO": 2 } },
+                    { text: "各种奇奇怪怪的荒诞梦境", scores: { MONK: 2, "JOKE-R": 2, ZZZZ: 2 } },
+                    { text: "喜欢的人/前任/ex相关", scores: { LOVER: 3, IMSB: 2, "DIOR-s": 2 } },
+                    { text: "美好的东西/暴富/环游世界", scores: { HHHH: 2, DEAD: 2, "ATM-er": 2 } },
+                    { text: "已经很久不记得自己做过什么梦了", scores: { DEAD: 2, ZZZZ: 2, IMFW: 3 } }
+                ]
+            },
+            {
+                text: "你觉得自己老了以后会是什么样？",
+                options: [
+                    { text: "广场舞C位，整个小区我最靓", scores: { BOSS: 2, HHHH: 2, GOGO: 2 } },
+                    { text: "在老年大学里继续卷，拿各种奖学金", scores: { MALO: 2, MONK: 2, CTRL: 2 } },
+                    { text: "和老伴一起遛狗，偶尔拌嘴", scores: { OJBK: 2, SOLO: 2, "THAN-K": 2 } },
+                    { text: "躺在养老院里等死（悲观）", scores: { IMSB: 2, DEAD: 2, "OH-NO": 2 } },
+                    { text: "帮儿女带孩子，操不完的心", scores: { MUM: 3, "THAN-K": 2, MALO: 2 } }
+                ]
+            },
+            {
+                text: "你的微信签名通常是？",
+                options: [
+                    { text: "\"已读不回\" \"有事请留言\" - 表明态度", scores: { COOL: 3, GHOST: 2, EDGY: 2 } },
+                    { text: "一首当下最喜欢的歌词/文案", scores: { LOVER: 2, MONK: 2, CUTE: 2 } },
+                    { text: "工作相关的，方便客户找到我", scores: { MALO: 2, BOSS: 2, CTRL: 2 } },
+                    { text: "从不换，永远是系统默认", scores: { OJBK: 3, DEAD: 2, GHOST: 2 } },
+                    { text: "换得很勤，跟心情走", scores: { WOCI: 2, HHHH: 2, LOVER: 2 } }
+                ]
+            },
+            {
+                text: "你最受不了哪种人？",
+                options: [
+                    { text: "说话不算数、喜欢放鸽子的人", scores: { CTRL: 2, "THAN-K": 2, MALO: 2 } },
+                    { text: "装逼的人、炫耀的人", scores: { COOL: 2, EDGY: 3, SEXY: 2 } },
+                    { text: "传播负能量、天天抱怨的人", scores: { HHHH: 2, OJBK: 2, GHOST: 2 } },
+                    { text: "太啰嗦、说话抓不住重点的人", scores: { COOL: 2, BOSS: 2, CTRL: 2 } },
+                    { text: "踩一捧一、背后说人坏话的人", scores: { "THAN-K": 2, FAKE: 2, SEXY: 2 } }
+                ]
+            },
+            {
+                text: "如果可以，你会对10年前的自己说什么？",
+                options: [
+                    { text: "买房子！砸锅卖铁也要买！", scores: { POOR: 3, SEXY: 2, MALO: 2 } },
+                    { text: "少吃点，以后减肥会很难", scores: { NOBLE: 2, POOR: 2, HHHH: 2 } },
+                    { text: "别那么傻，别那么善良，别那么容易相信人", scores: { IMSB: 2, "THAN-K": 2, "DIOR-s": 2 } },
+                    { text: "珍惜时间，多读书多见世面", scores: { MONK: 3, BOSS: 2, "THIN-K": 2 } },
+                    { text: "算了，说了你也不听，该踩的坑一个都少不了", scores: { OJBK: 3, DEAD: 2, SHIT: 2 } }
+                ]
+            },
+            {
+                text: "你在电梯里遇到不熟的同事，你会？",
+                options: [
+                    { text: "假装在看手机，避免眼神接触", scores: { GHOST: 3, SOLO: 2, COOL: 2 } },
+                    { text: "硬着头皮寒暄几句，天气真好啊", scores: { FAKE: 3, MUM: 2, HHHH: 2 } },
+                    { text: "沉默到地下一楼，假装什么都没发生", scores: { COOL: 2, GHOST: 2, SOLO: 2 } },
+                    { text: "趁机聊工作，显得自己很上进", scores: { MALO: 3, BOSS: 2, CTRL: 2 } },
+                    { text: "心里想这个人要是先下去就好了", scores: { GHOST: 2, COOL: 2, "THIN-K": 2 } }
+                ]
+            },
+            {
+                text: "你的消费观是？",
+                options: [
+                    { text: "钱不是省出来的，是赚出来的", scores: { "ATM-er": 3, SEXY: 2, HHHH: 2 } },
+                    { text: "该省省该花花，理性消费", scores: { CTRL: 2, POOR: 2, MALO: 2 } },
+                    { text: "有钱就花，没钱就借，花完再说", scores: { "ATM-er": 3, "DRUN-K": 2, HHHH: 2 } },
+                    { text: "省到极致，存款给我安全感", scores: { POOR: 3, CTRL: 2, MALO: 2 } },
+                    { text: "无所谓，够用就行", scores: { OJBK: 3, DEAD: 2, IMFW: 2 } }
+                ]
+            },
+            {
+                text: "你觉得自己最像以下哪个字？",
+                options: [
+                    { text: "累 - 活着就已经用尽全力", scores: { MALO: 3, DEAD: 2, IMFW: 2 } },
+                    { text: "穷 - 贫穷限制了我的想象力", scores: { POOR: 3, "DIOR-s": 2, MALO: 2 } },
+                    { text: "丧 - 对什么都提不起兴趣", scores: { DEAD: 3, ZZZZ: 2, IMSB: 2 } },
+                    { text: "佛 - 什么都行，无所谓", scores: { OJBK: 3, SOLO: 2, MONK: 2 } },
+                    { text: "燃 - 随时准备爆发小宇宙", scores: { BOSS: 2, GOGO: 2, MALO: 2 } }
+                ]
+            },
+            {
+                text: "你被拉进一个全是陌生人的群，你会？",
+                options: [
+                    { text: "潜水观察，看看都是什么牛鬼蛇神", scores: { GHOST: 3, SOLO: 2, COOL: 2 } },
+                    { text: "主动打招呼，介绍自己", scores: { FAKE: 2, HHHH: 2, BOSS: 2 } },
+                    { text: "设置免打扰，等有红包再进来", scores: { POOR: 3, DEAD: 2, IMFW: 2 } },
+                    { text: "先看看有没有认识的人", scores: { "THIN-K": 2, IMSB: 2, MUM: 2 } },
+                    { text: "直接退群，不解释", scores: { EDGY: 2, COOL: 2, GHOST: 2 } }
+                ]
+            },
+            {
+                text: "你给10086发短信通常是因为？",
+                options: [
+                    { text: "查话费/流量 - 看看还剩多少", scores: { POOR: 3, MALO: 2, CTRL: 2 } },
+                    { text: "从来没发过，都是APP操作", scores: { GOGO: 2, DEAD: 2, HHHH: 2 } },
+                    { text: "人工客服 - 必须跟人说说话才放心", scores: { MUM: 2, "THAN-K": 2, CUTE: 2 } },
+                    { text: "退订各种增值业务", scores: { CTRL: 2, POOR: 2, MALO: 2 } },
+                    { text: "投诉 - 忍无可忍无需再忍", scores: { EDGY: 2, BOSS: 2, MALO: 2 } }
+                ]
+            },
+            {
+                text: "你觉得自己是什么垃圾？",
+                options: [
+                    { text: "干垃圾 - 干了这么多年还是一事无成", scores: { IMFW: 3, DEAD: 2, MALO: 2 } },
+                    { text: "湿垃圾 - 被生活反复蹂躏，湿漉漉的", scores: { IMSB: 2, LOVER: 2, MALO: 2 } },
+                    { text: "可回收垃圾 - 还能抢救一下", scores: { "THIN-K": 2, MONK: 2, MALO: 2 } },
+                    { text: "有害垃圾 - 对社会没什么贡献", scores: { IMSB: 3, "DIOR-s": 2, SHIT: 2 } },
+                    { text: "算了，不想当垃圾", scores: { OJBK: 2, COOL: 2, BOSS: 2 } }
+                ]
+            },
+            {
+                text: "最后一道题了！你现在最想？",
+                options: [
+                    { text: "测完这个测试，看看自己是什么沙雕", scores: { "JOKE-R": 2, HHHH: 2, WOCI: 2 } },
+                    { text: "赶紧结束，我选得好累", scores: { DEAD: 2, ZZZZ: 2, IMFW: 2 } },
+                    { text: "希望结果是准的，不然太尴尬了", scores: { IMSB: 2, "THIN-K": 2, "DIOR-s": 2 } },
+                    { text: "分享给朋友，让他们也测一测", scores: { HHHH: 2, "JOKE-R": 2, "ATM-er": 2 } },
+                    { text: "无所谓，什么结果都行", scores: { OJBK: 3, COOL: 2, DEAD: 2 } }
+                ]
+            }
+        ];
+
+        // 测试状态
+        let currentQuestion = 0;
+        let answers = [];
+        let typeScores = {};
+
+        // 初始化
+        function init() {
+            typeScores = {};
+            personalityTypes.forEach(t => typeScores[t.code] = 0);
+        }
+
+        // 开始测试
+        function startTest() {
+            init();
+            currentQuestion = 0;
+            answers = [];
+            document.getElementById('introPage').style.display = 'none';
+            document.getElementById('testPage').style.display = 'block';
+            document.getElementById('resultPage').style.display = 'none';
+            showQuestion();
+        }
+
+        // 显示题目
+        function showQuestion() {
+            const q = questions[currentQuestion];
+            document.getElementById('currentQ').textContent = currentQuestion + 1;
+            document.getElementById('questionNumber').textContent = `第 ${currentQuestion + 1} 题`;
+            document.getElementById('questionText').textContent = q.text;
+            document.getElementById('progressFill').style.width = `${((currentQuestion + 1) / questions.length) * 100}%`;
+
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'option';
+                btn.textContent = opt.text;
+                btn.onclick = () => selectOption(index);
+                optionsContainer.appendChild(btn);
+            });
+
+            // 恢复已选答案
+            if (answers[currentQuestion] !== undefined) {
+                const btns = optionsContainer.querySelectorAll('.option');
+                btns[answers[currentQuestion]].classList.add('selected');
+                document.getElementById('nextBtn').classList.add('active');
+            }
+
+            // 更新返回按钮
+            document.querySelector('.back-btn').style.visibility = currentQuestion === 0 ? 'hidden' : 'visible';
+        }
+
+        // 选择选项
+        function selectOption(index) {
+            answers[currentQuestion] = index;
+
+            const options = document.querySelectorAll('.option');
+            options.forEach(opt => opt.classList.remove('selected'));
+            options[index].classList.add('selected');
+
+            document.getElementById('nextBtn').classList.add('active');
+
+            // 记录分数
+            const q = questions[currentQuestion];
+            const selectedScores = q.options[index].scores;
+            for (let type in selectedScores) {
+                if (typeScores.hasOwnProperty(type)) {
+                    typeScores[type] += selectedScores[type];
+                }
+            }
+        }
+
+        // 下一题
+        function nextQuestion() {
+            if (answers[currentQuestion] === undefined) return;
+
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                showQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        // 上一题
+        function goBack() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                showQuestion();
+            }
+        }
+
+        // 显示结果
+        function showResult() {
+            document.getElementById('testPage').style.display = 'none';
+            document.getElementById('resultPage').style.display = 'block';
+
+            // 找出最高分的人格类型
+            let maxScore = 0;
+            let topType = personalityTypes[0];
+            for (let type in typeScores) {
+                if (typeScores[type] > maxScore) {
+                    maxScore = typeScores[type];
+                    topType = personalityTypes.find(p => p.code === type);
+                }
+            }
+
+            // 计算匹配度
+            const maxPossible = questions.length * 3;
+            const matchRate = Math.round((maxScore / maxPossible) * 100);
+
+            // 获取人格类型
+            const sortedTypes = [...personalityTypes].sort((a, b) => typeScores[b.code] - typeScores[a.code]);
+            const topThree = sortedTypes.slice(0, 3);
+
+            // 渲染结果
+            const resultPage = document.getElementById('resultPage');
+            resultPage.innerHTML = `
+                <div class="result-header fade-in-up">
+                    <div class="result-badge">你的沙雕人格是</div>
+                    <div class="result-type">${topType.code}</div>
+                    <div class="result-name">${topType.emoji} ${topType.name}</div>
+                    <div class="result-subtitle">${topType.subtitle}</div>
+                    <div class="match-rate">🎯 ${matchRate}% 匹配度</div>
+                </div>
+
+                <div class="result-card fade-in-up" style="animation-delay: 0.2s">
+                    <div class="result-card-title">
+                        <span class="icon">📊</span>
+                        维度分析
+                    </div>
+                    <div class="dimension-list">
+                        ${Object.entries(topType.dimensions).map(([key, value]) => `
+                            <div class="dimension-item">
+                                <span class="dimension-label">${key}</span>
+                                <div class="dimension-bar">
+                                    <div class="dimension-fill" style="width: ${value}%"></div>
+                                </div>
+                                <span class="dimension-value">${value}%</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="result-card fade-in-up" style="animation-delay: 0.3s">
+                    <div class="result-card-title">
+                        <span class="icon">📝</span>
+                        人格解读
+                    </div>
+                    <div class="personality-desc">
+                        <p>${topType.desc}</p>
+                    </div>
+                    <div class="trait-tags">
+                        ${topType.traits.map(t => `<span class="trait-tag"># ${t}</span>`).join('')}
+                    </div>
+                </div>
+
+                <div class="result-card fade-in-up" style="animation-delay: 0.4s">
+                    <div class="result-card-title">
+                        <span class="icon">🤔</span>
+                        日常表现
+                    </div>
+                    <div class="behavior-list">
+                        ${topType.behaviors.map(b => `
+                            <div class="behavior-item">
+                                <div class="behavior-icon">${b.icon}</div>
+                                <div class="behavior-text">${b.text}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="result-card fade-in-up" style="animation-delay: 0.5s">
+                    <div class="result-card-title">
+                        <span class="icon">💕</span>
+                        性格兼容
+                    </div>
+                    <div class="compatibility-section">
+                        <div class="compat-title">最佳拍档</div>
+                        <div class="compat-list">
+                            ${topType.compatible.best.map(code => {
+                                const p = personalityTypes.find(pt => pt.code === code);
+                                return `<span class="compat-item best">${p.emoji} ${p.name}</span>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                    <div class="compatibility-section">
+                        <div class="compat-title">天生死对头</div>
+                        <div class="compat-list">
+                            ${topType.compatible.worst.map(code => {
+                                const p = personalityTypes.find(pt => pt.code === code);
+                                return `<span class="compat-item worst">${p.emoji} ${p.name}</span>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                </div>
+
+                <div class="result-card fade-in-up" style="animation-delay: 0.6s">
+                    <div class="result-card-title">
+                        <span class="icon">🏆</span>
+                        其他可能的人格
+                    </div>
+                    <div class="behavior-list">
+                        ${topThree.slice(1).map((t, i) => `
+                            <div class="behavior-item">
+                                <div class="behavior-icon">${i + 2}</div>
+                                <div class="behavior-text"><strong>${t.code}</strong> - ${t.emoji} ${t.name}（${typeScores[t.code]}分）</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="action-buttons fade-in-up" style="animation-delay: 0.7s">
+                    <button class="retest-btn" onclick="startTest()">
+                        🔄 再测一次
+                    </button>
+                    <button class="share-btn" onclick="shareResult()">
+                        📤 分享给朋友
+                    </button>
+                </div>
+
+                <div class="footer">
+                    <p>© 2024 SBTI 沙雕人格测试</p>
+                    <p style="margin-top: 10px;">关注视频号：AI观察圈 | 微信公众号：爱梦的水母</p>
+                </div>
+            `;
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // 分享结果
+        function shareResult() {
+            const text = `我在SBTI沙雕人格测试中测出了${personalityTypes[0].code}型人格：${personalityTypes[0].emoji} ${personalityTypes[0].name}！你也来试试？`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: 'SBTI 沙雕人格测试',
+                    text: text,
+                    url: window.location.href
+                });
+            } else {
+                navigator.clipboard.writeText(text + ' ' + window.location.href);
+                showToast('链接已复制到剪贴板！');
+            }
+        }
+
+        // 显示提示
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        // 页面加载完成后绑定按钮事件
+        var btn = document.getElementById('startBtn');
+        if (btn) {
+            btn.onclick = function() {
+                startTest();
+            };
+        }
+
+        // 确保全局可用
+        window.startTest = startTest;
+    </script>
+</body>
+</html>
